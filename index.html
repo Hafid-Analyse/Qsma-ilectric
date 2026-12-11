@@ -233,6 +233,7 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
 .rc-amount{margin:14px 0 6px;padding:16px 18px;border-radius:16px;background:var(--b2);display:flex;justify-content:space-between;align-items:baseline;border-inline-start:5px solid var(--c,#F5B83D)}
 .rc-amount span{font-size:12.5px;color:var(--m)}
 .rc-amount b{font-size:32px;letter-spacing:-.8px;color:var(--c,#F5B83D)}
+.rc.light .rc-amount b{color:var(--t)}
 .rc-amount b small{font-size:14px;color:var(--m);font-weight:500;margin-inline-start:4px}
 .rc-l{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--ln);font-size:14px}
 .rc-l .dt{width:10px;height:10px;border-radius:4px;flex:none}
@@ -244,6 +245,19 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
 .rc-grp i{width:8px;height:8px;border-radius:50%;font-style:normal}
 .rc-grp span{color:var(--m);font-weight:500;margin-inline-start:auto}
 .rc-foot{display:flex;justify-content:space-between;gap:10px;padding:14px 24px;margin-top:10px;background:var(--b2);font-size:11px;color:var(--m)}
+.rc-sec{font-size:12px;font-weight:700;color:var(--m);margin:20px 0 8px;letter-spacing:.3px}
+.rp{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--b2);margin-bottom:6px}
+.rp-av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#111;flex:none}
+.rp-t{flex:1;min-width:0}.rp-t b{display:block;font-size:14.5px}.rp-t small{font-size:11.5px;color:var(--m)}
+.rp-v{font-weight:700;font-size:18px;white-space:nowrap}.rp-v small{font-size:11px;color:var(--m);font-weight:500;margin-inline-start:3px}
+.rm{border-radius:16px;background:var(--b2);margin-bottom:10px;overflow:hidden;border-top:4px solid var(--g)}
+.rm-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.rm-h b{display:block;font-size:14.5px;color:var(--g)}.rm-h small{font-size:11px;color:var(--m)}
+.rm-bill{font-weight:700;font-size:17px}.rm-bill small{font-size:11px;color:var(--m);font-weight:500}
+.rm .rm-l{padding:9px 14px}
+.rm-l{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--ln);font-size:13.5px}
+.rm-l:last-child{border-bottom:0}
+.rm-l .dt{width:10px;height:10px;border-radius:3px;flex:none}.rm-l .tt{flex:1}.rm-l .kw{font-size:11.5px;color:var(--m);direction:ltr}.rm-l b{min-width:58px;text-align:left}
 .rc-tile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .rc-tile div{background:var(--b2);border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--m)}
 .rc-tile b{display:block;font-size:17px;color:var(--t);margin-top:2px}
@@ -371,7 +385,8 @@ const DEFAULT_CONFIG={
     ]}
   ]
 };
-const COLORS=['#F5B83D','#7C6CF6','#3DD6B0','#F2709C','#4FA3F7','#F08A4B','#A3E05E','#C77DFF'];
+const COLORS=['#3DD6B0','#F2709C','#4FA3F7','#F08A4B','#A3E05E','#C77DFF','#2EC4D6','#FF8FAB'];
+const GCOLORS=['#F5B83D','#7C6CF6','#E5577E','#16A37F'];
 const CUR='دج';
 
 /* ================= الحالة ================= */
@@ -583,13 +598,15 @@ function refreshLive(){
 }
 function stepErrors(){const cur=steps()[W.step];const r=compute(wInput(),S.config);return r.errors.filter(e=>e.step===cur)}
 
-const LCOL={house:'#F5B83D',pump:'#4FA3F7',extra:'#C77DFF'};
-function dispLines(x,r,pumpName){
+const LCOL={house:'#3DD6B0',pump:'#4FA3F7',extra:'#8A8A96'};
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+const gColor=gid=>GCOLORS[Math.max(0,S.config.groups.findIndex(g=>g.id===gid))%GCOLORS.length];
+function dispLines(x,r,pumpName,personId){
   const others=[];
-  Object.entries(x.pumps).forEach(([pid,v])=>others.push({type:'pump',label:'حصة '+pumpName(pid),sub:'÷ '+r.pumps[pid].users.length,value:Math.round(v)}));
-  x.extrasList.forEach(e=>others.push({type:'extra',label:e.label,value:Math.round(e.share)}));
+  Object.entries(x.pumps).forEach(([pid,v])=>others.push({type:'pump',label:'حصة '+pumpName(pid),sub:'÷ '+r.pumps[pid].users.length,value:Math.round(v),color:gColor(r.pumps[pid].group)}));
+  x.extrasList.forEach(e=>others.push({type:'extra',label:e.label,value:Math.round(e.share),color:LCOL.extra}));
   const energy=Math.round((x.rounded-others.reduce((a,o)=>a+o.value,0))*100)/100;
-  return [{type:'house',label:'استهلاك المنزل',sub:fmt(x.kwh,0)+' kWh',value:energy},...others];
+  return [{type:'house',label:'استهلاك المنزل',sub:fmt(x.kwh,0)+' kWh',value:energy,color:personId?pColor(personId):LCOL.house},...others];
 }
 const opPumpName=(op,r)=>pid=>curMeter(pid)||op?.names?.meters?.[pid]||r.pumps[pid]?.name||pid;
 function resultHTML(r,meta,live,op){
@@ -598,7 +615,7 @@ function resultHTML(r,meta,live,op){
   const pumpName=opPumpName(op,r);
   if(live&&r.errors.length)return `<div class="step-ic">🧐</div><h2 class="t">بقيت بعض البيانات</h2><p class="sub">ارجع وأكمل ما يلي:</p><div class="err-list">${r.errors.map(e=>`<div>${esc(e.msg)}</div>`).join('')}</div>`;
   const cards=cfg.persons.map(p=>{const x=r.persons[p.id];if(!x)return '';
-    const lines=dispLines(x,r,pumpName).map(l=>`<div class="line"><span><i style="display:inline-block;width:8px;height:8px;border-radius:3px;background:${LCOL[l.type]};margin-inline-end:7px"></i>${esc(l.label)}${l.sub?` <span class="num" style="opacity:.7">(${esc(l.sub)})</span>`:''}</span><b>${N(l.value,0)}</b></div>`).join('')
+    const lines=dispLines(x,r,pumpName,p.id).map(l=>`<div class="line"><span><i style="display:inline-block;width:8px;height:8px;border-radius:3px;background:${l.color};margin-inline-end:7px"></i>${esc(l.label)}${l.sub?` <span class="num" style="opacity:.7">(${esc(l.sub)})</span>`:''}</span><b>${N(l.value,0)}</b></div>`).join('')
       +`<div class="line" style="border-top-style:solid"><span style="color:var(--tx);font-weight:600">المبلغ المطلوب</span><b>${N(x.rounded,0)} ${CUR}</b></div>`;
     return `<div class="pcard"><div class="ph" data-act="pcard">${avatar(p.id,nm(p.id))}<div class="grow"><div class="nm">${esc(nm(p.id))}</div><div class="mt">${N(x.kwh,0)} kWh</div></div><div class="amt">${N(x.rounded,0)} <span class="mt">${CUR}</span></div></div>
       <div class="pb"><div><div class="pbi">${lines}${op?`<div class="btns three" style="margin-top:12px"><button class="btn wa" data-act="wa" data-op="${op.id}" data-p="${p.id}">${ICON.wa} واتساب</button><button class="btn" data-act="img" data-op="${op.id}" data-p="${p.id}">${ICON.img} صورة</button><button class="btn" data-act="pdf" data-op="${op.id}" data-p="${p.id}">${ICON.file} PDF</button></div>`:''}</div></div></div></div>`}).join('');
@@ -609,7 +626,7 @@ function resultHTML(r,meta,live,op){
       <div class="mt">المجموع المطلوب: <b class="num" style="color:var(--tx)">${fmt(r.sumRounded,0)}</b> ${CUR}${r.extrasTotal?` · منها مصاريف إضافية ${N(r.extrasTotal,0)} ${CUR}`:''}</div></div></div>
     <div class="kpis" style="margin-top:10px">${gkpi}</div>
     <div class="label"><span>نصيب كل واحد</span><span class="mt">اضغط للتفاصيل</span></div>${cards}
-    ${op?`<div class="label"><span>تصدير القسمة كاملة</span></div><div class="btns three"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} نص</button><button class="btn" data-act="imgAll" data-op="${op.id}">${ICON.img} صورة</button><button class="btn" data-act="pdfAll" data-op="${op.id}">${ICON.file} PDF</button></div>`:''}`;
+    ${op?`<div class="label"><span>تصدير القسمة كاملة</span></div><div class="btns three"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} نص</button><button class="btn" data-act="imgAll" data-op="${op.id}">${ICON.img} صورة</button><button class="btn" data-act="pdfAll" data-op="${op.id}">${ICON.file} PDF</button></div><button class="btn" style="width:100%;margin-top:8px" data-act="imgEach" data-op="${op.id}">${ICON.img} صور الجميع دفعة واحدة</button>`:''}`;
 }
 
 async function saveWizard(){
@@ -761,7 +778,7 @@ const rcTheme=()=>S.rcTheme||document.documentElement.dataset.theme;
 function rcBand(op,title){return `<div class="rc-band"><div class="lg"><i>⚡</i>${title}</div><div class="pd">${esc(op.period)}<small>${esc(op.date)}</small></div></div>`}
 function receiptPerson(op,pid,theme){
   const r=op.result,x=r.persons[pid],nm=opNamePerson(op,pid),c=pColor(pid);
-  const lines=dispLines(x,r,opPumpName(op,r)).map(l=>`<div class="rc-l"><span class="dt" style="background:${LCOL[l.type]}"></span><span class="tt">${esc(l.label)}${l.sub?`<em>${esc(l.sub)}</em>`:''}</span><b>${fmt(l.value,0)}</b></div>`).join('');
+  const lines=dispLines(x,r,opPumpName(op,r),pid).map(l=>`<div class="rc-l"><span class="dt" style="background:${l.color}"></span><span class="tt">${esc(l.label)}${l.sub?`<em>${esc(l.sub)}</em>`:''}</span><b>${fmt(l.value,0)}</b></div>`).join('');
   return `<div class="rc ${theme||rcTheme()}">${rcBand(op,'قسمة الكهرباء')}<div class="rc-body">
     <div class="rc-who"><div class="rc-av" style="background:${c}">${esc(initial(nm))}</div><div><div class="rc-k">فاتورة الكهرباء الخاصة بـ</div><b>${esc(nm)}</b></div></div>
     <div class="rc-amount" style="--c:${c}"><span>المبلغ المطلوب</span><b>${fmt(x.rounded,0)}<small>${CUR}</small></b></div>
@@ -769,25 +786,44 @@ function receiptPerson(op,pid,theme){
     <div class="rc-foot"><span>${S.config.groups.map(g=>`${esc(gName(op,g.id))}: ${fmt(r.groups[g.id]?.price,2)} ${CUR}/kWh`).join(' · ')}</span><span>قسمة ⚡</span></div></div>`;
 }
 function receiptAll(op,theme){
-  const r=op.result;const gc=['#F5B83D','#7C6CF6'];
+  const r=op.result;
+  const ownerOf=mid=>{for(const g of S.config.groups){const m=g.meters.find(x=>x.id===mid);if(m&&m.kind==='house')return m.person}return null};
+  const people=S.config.persons.map(p=>{const x=r.persons[p.id];const d=dispSplit(x,r);const c=pColor(p.id);const nm=opNamePerson(op,p.id);
+    const parts=[`منزل ${fmt(d.energy,0)}`];if(d.pump)parts.push(`مضخات ${fmt(d.pump,0)}`);if(d.extras)parts.push(`مصاريف ${fmt(d.extras,0)}`);
+    return `<div class="rp"><div class="rp-av" style="background:${c}">${esc(initial(nm))}</div><div class="rp-t"><b>${esc(nm)}</b><small>${parts.join(' + ')}</small></div><div class="rp-v">${fmt(x.rounded,0)}<small>${CUR}</small></div></div>`}).join('');
+  const meters=S.config.groups.map(g=>{const gr=r.groups[g.id];const gc=gColor(g.id);
+    const rows=Object.entries(gr.meters).map(([k,x])=>{const pid=ownerOf(k);const c=pid?pColor(pid):gc;
+      return `<div class="rm-l"><span class="dt" style="background:${c};${pid?'border-radius:50%':''}"></span><span class="tt">${pid?esc(opNamePerson(op,pid)):'💧 '+esc(mName(op,k))}</span><span class="kw">${fmt(x.kwh,0)} kWh</span><b>${fmt(x.amount,0)}</b></div>`}).join('');
+    return `<div class="rm" style="--g:${gc}"><div class="rm-h" style="background:${hexA(gc,.14)}"><div><b>${esc(gName(op,g.id))}</b><small>${fmt(gr.total,0)} kWh · ${fmt(gr.price,2)} ${CUR}/kWh</small></div><div class="rm-bill">${fmt(gr.bill,0)} <small>${CUR}</small></div></div>${rows}</div>`}).join('');
   return `<div class="rc ${theme||rcTheme()}">${rcBand(op,'قسمة فاتورة الكهرباء')}<div class="rc-body">
-    <div class="rc-tile">${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div style="border-top:3px solid ${gc[i%2]}">${esc(gName(op,g.id))}<b>${fmt(gr.bill,0)} ${CUR}</b>${fmt(gr.total,0)} kWh</div>`}).join('')}</div>
     <div class="rc-amount" style="--c:#F5B83D"><span>المجموع المطلوب</span><b>${fmt(r.sumRounded,0)}<small>${CUR}</small></b></div>
-    ${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div class="rc-grp"><i style="background:${gc[i%2]}"></i>${esc(gName(op,g.id))}<span>${fmt(gr.price,2)} ${CUR}/kWh</span></div>${Object.entries(gr.meters).map(([k,x])=>{const isP=!!r.pumps[k];return `<div class="rc-l"><span class="dt" style="background:${isP?LCOL.pump:LCOL.house}"></span><span class="tt">${esc(mName(op,k))}<em>${fmt(x.kwh,0)} kWh</em></span><b>${fmt(x.amount,0)}</b></div>`}).join('')}`}).join('')}
-    <div class="rc-grp"><i style="background:#3DD6B0"></i>المطلوب من كل واحد</div>
-    ${S.config.persons.map(p=>{const x=r.persons[p.id];return `<div class="rc-l"><span class="dt" style="background:${pColor(p.id)};border-radius:50%"></span><span class="tt">${esc(opNamePerson(op,p.id))}</span><b>${fmt(x.rounded,0)} ${CUR}</b></div>`}).join('')}
-    <div class="rc-tot"><span>المجموع</span><span>${fmt(r.sumRounded,0)} ${CUR}</span></div></div>
-    <div class="rc-foot"><span>${r.extras.map(e=>`${esc(e.label)}: ${fmt(e.amount,0)} ${CUR}`).join(' · ')||'قسمة عادلة حسب العدادات'}</span><span>قسمة ⚡</span></div></div>`;
+    <div class="rc-sec">المطلوب من كل واحد</div>${people}
+    <div class="rc-sec">تفاصيل العدادات</div>${meters}
+    ${r.extras.length?`<div class="rc-sec">مصاريف إضافية</div>${r.extras.map(e=>`<div class="rm-l"><span class="dt" style="background:${LCOL.extra}"></span><span class="tt">${esc(e.label)}</span><span class="kw">÷ ${e.sharers.length}</span><b>${fmt(e.amount,0)}</b></div>`).join('')}`:''}
+    </div><div class="rc-foot"><span>القسمة حسب قراءات العدادات</span><span>قسمة ⚡</span></div></div>`;
 }
-async function shareImage(html,name){
-  if(!window.html2canvas){toast('مكتبة الصور لم تُحمّل');return}
+async function renderPNG(html,name){
   const st=$('#stage');st.innerHTML=html;await document.fonts.ready;
   const canvas=await html2canvas(st.firstElementChild,{scale:2,backgroundColor:null});
   st.innerHTML='';
   const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-  const file=new File([blob],name+'.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.png';a.click();toast('تم تنزيل الصورة');
+  return new File([blob],safe(name)+'.png',{type:'image/png'});
+}
+async function shareFiles(files,title){
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title});return}catch(e){if(e.name==='AbortError')return}}
+  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();await new Promise(r=>setTimeout(r,350))}
+  toast(files.length>1?`تم تنزيل ${files.length} صور`:'تم تنزيل الصورة');
+}
+async function shareImage(html,name){
+  if(!window.html2canvas){toast('مكتبة الصور لم تُحمّل');return}
+  shareFiles([await renderPNG(html,name)],name);
+}
+async function shareAllImages(op){
+  if(!window.html2canvas){toast('مكتبة الصور لم تُحمّل');return}
+  toast('جاري تجهيز الصور...');
+  const files=[];
+  for(const p of S.config.persons)files.push(await renderPNG(receiptPerson(op,p.id),`كهرباء ${opNamePerson(op,p.id)} ${op.period}`));
+  shareFiles(files,`فواتير الكهرباء ${op.period}`);
 }
 function printHTML(html){$('#print').innerHTML=html.replace(/class="rc (dark|light)"/g,'class="rc light"');setTimeout(()=>{window.print()},150)}
 const safe=s=>String(s).replace(/[^\p{L}\p{N} _.-]/gu,'').trim();
@@ -884,11 +920,12 @@ const ACT={
       <div class="btns three" style="margin-top:14px"><button class="btn wa" data-act="wa" data-op="${op.id}" data-p="${d.p}">${ICON.wa} واتساب</button><button class="btn" data-act="img" data-op="${op.id}" data-p="${d.p}">${ICON.img} صورة</button><button class="btn" data-act="pdf" data-op="${op.id}" data-p="${d.p}">${ICON.file} PDF</button></div>`)},
   shareAll:d=>{const op=S.ops.find(o=>o.id===d.op);openSheet(`<h2 class="t">مشاركة ${esc(op.period)}</h2><p class="sub">أرسل الملخص للمجموعة، أو لكل شخص تفاصيله.</p>
     ${rcSwitch()}<div class="rc-prev" data-prev="all" data-op="${op.id}">${receiptAll(op)}</div>
-    <div class="btns three" style="margin-top:12px"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} نص</button><button class="btn" data-act="imgAll" data-op="${op.id}">${ICON.img} صورة</button><button class="btn" data-act="pdfAll" data-op="${op.id}">${ICON.file} PDF</button></div>
+    <div class="btns three" style="margin-top:12px"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} نص</button><button class="btn" data-act="imgAll" data-op="${op.id}">${ICON.img} صورة</button><button class="btn" data-act="pdfAll" data-op="${op.id}">${ICON.file} PDF</button></div><button class="btn" style="width:100%;margin-top:8px" data-act="imgEach" data-op="${op.id}">${ICON.img} صور الجميع دفعة واحدة (صورة لكل شخص)</button>
     <div class="label"><span>لكل شخص</span></div><div class="card list" style="padding:4px 14px">${S.config.persons.map(p=>`<div class="item">${avatar(p.id,opNamePerson(op,p.id))}<div class="grow nm">${esc(opNamePerson(op,p.id))}</div><button class="btn wa" style="padding:8px 10px" data-act="wa" data-op="${op.id}" data-p="${p.id}">${ICON.wa}</button><button class="btn" style="padding:8px 10px" data-act="img" data-op="${op.id}" data-p="${p.id}">${ICON.img}</button></div>`).join('')}</div>`)},
   wa:d=>{const op=S.ops.find(o=>o.id===d.op);wa(personText(op,d.p))},
   waAll:d=>{const op=S.ops.find(o=>o.id===d.op);wa(allText(op))},
   img:d=>{const op=S.ops.find(o=>o.id===d.op);shareImage(receiptPerson(op,d.p),`كهرباء ${opNamePerson(op,d.p)} ${op.period}`)},
+  imgEach:d=>{const op=S.ops.find(o=>o.id===d.op);shareAllImages(op)},
   imgAll:d=>{const op=S.ops.find(o=>o.id===d.op);shareImage(receiptAll(op),`قسمة الكهرباء ${op.period}`)},
   pdf:d=>{const op=S.ops.find(o=>o.id===d.op);printHTML(receiptPerson(op,d.p))},
   pdfAll:d=>{const op=S.ops.find(o=>o.id===d.op);printHTML(receiptAll(op)+S.config.persons.map(p=>receiptPerson(op,p.id)).join(''))},
