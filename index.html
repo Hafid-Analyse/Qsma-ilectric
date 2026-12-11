@@ -420,7 +420,10 @@ function closeSheet(){$('#sheetWrap').classList.remove('open')}
 function countUp(el){const to=+el.dataset.to;const d=+el.dataset.d||0;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900);const e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,d);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function pct(a,b){if(!b)return null;return (a-b)/b*100}
 function deltaTag(a,b){const p=pct(a,b);if(p==null)return '';const up=p>0;return `<span class="delta ${up?'up':'down'}">${up?'▲':'▼'} <span class="num">${fmt(Math.abs(p),0)}%</span></span>`}
-const opNamePerson=(op,id)=>op.names?.persons?.[id]||pName(id);
+const opNamePerson=(op,id)=>(S.config.persons.find(p=>p.id===id)||{}).name||op?.names?.persons?.[id]||'؟';
+function curMeter(mid){for(const g of S.config.groups){const m=g.meters.find(x=>x.id===mid);if(m)return meterName(m,S.config)}return null}
+const mName=(op,mid)=>curMeter(mid)||op?.names?.meters?.[mid]||mid;
+const gName=(op,gid)=>(S.config.groups.find(g=>g.id===gid)||{}).name||op?.names?.groups?.[gid]||gid;
 
 function render(back){
   S.charts.forEach(c=>c.destroy());S.charts=[];
@@ -588,7 +591,7 @@ function dispLines(x,r,pumpName){
   const energy=Math.round((x.rounded-others.reduce((a,o)=>a+o.value,0))*100)/100;
   return [{type:'house',label:'استهلاك المنزل',sub:fmt(x.kwh,0)+' kWh',value:energy},...others];
 }
-const opPumpName=(op,r)=>pid=>op?.names?.meters?.[pid]||r.pumps[pid]?.name||pid;
+const opPumpName=(op,r)=>pid=>curMeter(pid)||op?.names?.meters?.[pid]||r.pumps[pid]?.name||pid;
 function resultHTML(r,meta,live,op){
   const cfg=S.config;
   const nm=id=>op?opNamePerson(op,id):pName(id);
@@ -599,7 +602,7 @@ function resultHTML(r,meta,live,op){
       +`<div class="line" style="border-top-style:solid"><span style="color:var(--tx);font-weight:600">المبلغ المطلوب</span><b>${N(x.rounded,0)} ${CUR}</b></div>`;
     return `<div class="pcard"><div class="ph" data-act="pcard">${avatar(p.id,nm(p.id))}<div class="grow"><div class="nm">${esc(nm(p.id))}</div><div class="mt">${N(x.kwh,0)} kWh</div></div><div class="amt">${N(x.rounded,0)} <span class="mt">${CUR}</span></div></div>
       <div class="pb"><div><div class="pbi">${lines}${op?`<div class="btns three" style="margin-top:12px"><button class="btn wa" data-act="wa" data-op="${op.id}" data-p="${p.id}">${ICON.wa} واتساب</button><button class="btn" data-act="img" data-op="${op.id}" data-p="${p.id}">${ICON.img} صورة</button><button class="btn" data-act="pdf" data-op="${op.id}" data-p="${p.id}">${ICON.file} PDF</button></div>`:''}</div></div></div></div>`}).join('');
-  const gkpi=cfg.groups.map(g=>{const gr=r.groups[g.id];if(!gr)return '';return `<div class="kpi"><div class="k">${esc(op?.names?.groups?.[g.id]||g.name)}</div><div class="v">${N(gr.bill,0)} <span class="mt" style="font-size:12px">${CUR}</span></div><div class="d mt">${N(gr.total,0)} kWh · ${N(gr.price,2)} ${CUR}/kWh</div></div>`}).join('');
+  const gkpi=cfg.groups.map(g=>{const gr=r.groups[g.id];if(!gr)return '';return `<div class="kpi"><div class="k">${esc(gName(op,g.id))}</div><div class="v">${N(gr.bill,0)} <span class="mt" style="font-size:12px">${CUR}</span></div><div class="d mt">${N(gr.total,0)} kWh · ${N(gr.price,2)} ${CUR}/kWh</div></div>`}).join('');
   return `${live?`<div class="step-ic">🎯</div><h2 class="t">النتيجة</h2><p class="sub">${esc(meta.period)} · راجع ثم احفظ.</p>`:''}
     <div class="balance ${r.balanced?'':'bad'}"><div class="ic">${r.balanced?ICON.check:ICON.x}</div><div class="grow">
       <div class="nm">${r.balanced?'القسمة مطابقة للفواتير':'القسمة غير مطابقة للفواتير'}</div>
@@ -718,9 +721,9 @@ function openOp(id){
   const op=S.ops.find(o=>o.id===id);if(!op)return;
   const isLatest=S.ops[0].id===id;
   const reads=S.config.groups.map(g=>{const gr=op.result.groups[g.id];if(!gr)return '';
-    return `<div class="label"><span>قراءات ${esc(op.names.groups[g.id]||g.name)}</span></div><div class="card" style="padding:6px 14px">
+    return `<div class="label"><span>قراءات ${esc(gName(op,g.id)||g.name)}</span></div><div class="card" style="padding:6px 14px">
       <div class="line" style="border:0"><span>العداد العام</span><b>${N(gr.mainPrev,0)} ← ${N(gr.mainCur,0)}</b></div>
-      ${Object.entries(gr.meters).map(([mid,x])=>`<div class="line"><span>${esc(op.names.meters[mid]||mid)}</span><b>${x.remainder?'الباقي':N(x.prev,0)+' ← '+N(x.cur,0)} · ${N(x.kwh,0)} kWh</b></div>`).join('')}</div>`}).join('');
+      ${Object.entries(gr.meters).map(([mid,x])=>`<div class="line"><span>${esc(mName(op,mid)||mid)}</span><b>${x.remainder?'الباقي':N(x.prev,0)+' ← '+N(x.cur,0)} · ${N(x.kwh,0)} kWh</b></div>`).join('')}</div>`}).join('');
   openSheet(`<h2 class="t">${esc(op.period)}</h2><p class="sub">${esc(op.date)}</p>${resultHTML(op.result,op,false,op)}${reads}
     ${isLatest?`<div style="margin-top:18px"><button class="btn danger" style="width:100%" data-act="delOp" data-op="${op.id}">${ICON.trash} حذف هذه العملية وإرجاع القراءات</button></div>`:''}`);
 }
@@ -746,8 +749,8 @@ function personText(op,pid){
 function allText(op){
   const r=op.result;
   const L=[`⚡ *قسمة فاتورة الكهرباء — ${op.period}*`,''];
-  S.config.groups.forEach(g=>{const gr=r.groups[g.id];if(gr)L.push(`📟 ${op.names.groups[g.id]}: ${fmt(gr.bill,0)} ${CUR} · ${fmt(gr.total,0)} kWh`)});
-  Object.values(r.pumps).forEach(p=>L.push(`💧 ${p.name}: ${fmt(p.amount,0)} ${CUR} على ${p.users.length}`));
+  S.config.groups.forEach(g=>{const gr=r.groups[g.id];if(gr)L.push(`📟 ${gName(op,g.id)}: ${fmt(gr.bill,0)} ${CUR} · ${fmt(gr.total,0)} kWh`)});
+  Object.entries(r.pumps).forEach(([pid,p])=>L.push(`💧 ${mName(op,pid)}: ${fmt(p.amount,0)} ${CUR} على ${p.users.length}`));
   r.extras.forEach(e=>L.push(`🧾 ${e.label}: ${fmt(e.amount,0)} ${CUR} على ${e.sharers.length}`));
   L.push('','*المطلوب من كل واحد:*');
   S.config.persons.forEach(p=>{const x=r.persons[p.id];if(x)L.push(`• ${opNamePerson(op,p.id)}: *${fmt(x.rounded,0)} ${CUR}*`)});
@@ -763,14 +766,14 @@ function receiptPerson(op,pid,theme){
     <div class="rc-who"><div class="rc-av" style="background:${c}">${esc(initial(nm))}</div><div><div class="rc-k">فاتورة الكهرباء الخاصة بـ</div><b>${esc(nm)}</b></div></div>
     <div class="rc-amount" style="--c:${c}"><span>المبلغ المطلوب</span><b>${fmt(x.rounded,0)}<small>${CUR}</small></b></div>
     ${lines}<div class="rc-tot"><span>المجموع</span><span>${fmt(x.rounded,0)} ${CUR}</span></div></div>
-    <div class="rc-foot"><span>${S.config.groups.map(g=>`${esc(op.names.groups[g.id])}: ${fmt(r.groups[g.id]?.price,2)} ${CUR}/kWh`).join(' · ')}</span><span>قسمة ⚡</span></div></div>`;
+    <div class="rc-foot"><span>${S.config.groups.map(g=>`${esc(gName(op,g.id))}: ${fmt(r.groups[g.id]?.price,2)} ${CUR}/kWh`).join(' · ')}</span><span>قسمة ⚡</span></div></div>`;
 }
 function receiptAll(op,theme){
   const r=op.result;const gc=['#F5B83D','#7C6CF6'];
   return `<div class="rc ${theme||rcTheme()}">${rcBand(op,'قسمة فاتورة الكهرباء')}<div class="rc-body">
-    <div class="rc-tile">${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div style="border-top:3px solid ${gc[i%2]}">${esc(op.names.groups[g.id])}<b>${fmt(gr.bill,0)} ${CUR}</b>${fmt(gr.total,0)} kWh</div>`}).join('')}</div>
+    <div class="rc-tile">${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div style="border-top:3px solid ${gc[i%2]}">${esc(gName(op,g.id))}<b>${fmt(gr.bill,0)} ${CUR}</b>${fmt(gr.total,0)} kWh</div>`}).join('')}</div>
     <div class="rc-amount" style="--c:#F5B83D"><span>المجموع المطلوب</span><b>${fmt(r.sumRounded,0)}<small>${CUR}</small></b></div>
-    ${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div class="rc-grp"><i style="background:${gc[i%2]}"></i>${esc(op.names.groups[g.id])}<span>${fmt(gr.price,2)} ${CUR}/kWh</span></div>${Object.entries(gr.meters).map(([k,x])=>{const isP=!!r.pumps[k];return `<div class="rc-l"><span class="dt" style="background:${isP?LCOL.pump:LCOL.house}"></span><span class="tt">${esc(op.names.meters[k])}<em>${fmt(x.kwh,0)} kWh</em></span><b>${fmt(x.amount,0)}</b></div>`}).join('')}`}).join('')}
+    ${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div class="rc-grp"><i style="background:${gc[i%2]}"></i>${esc(gName(op,g.id))}<span>${fmt(gr.price,2)} ${CUR}/kWh</span></div>${Object.entries(gr.meters).map(([k,x])=>{const isP=!!r.pumps[k];return `<div class="rc-l"><span class="dt" style="background:${isP?LCOL.pump:LCOL.house}"></span><span class="tt">${esc(mName(op,k))}<em>${fmt(x.kwh,0)} kWh</em></span><b>${fmt(x.amount,0)}</b></div>`}).join('')}`}).join('')}
     <div class="rc-grp"><i style="background:#3DD6B0"></i>المطلوب من كل واحد</div>
     ${S.config.persons.map(p=>{const x=r.persons[p.id];return `<div class="rc-l"><span class="dt" style="background:${pColor(p.id)};border-radius:50%"></span><span class="tt">${esc(opNamePerson(op,p.id))}</span><b>${fmt(x.rounded,0)} ${CUR}</b></div>`}).join('')}
     <div class="rc-tot"><span>المجموع</span><span>${fmt(r.sumRounded,0)} ${CUR}</span></div></div>
@@ -798,7 +801,7 @@ function xlsDownload(sheets,name){
 function rowsBills(gid){
   const H=['الفترة','التاريخ','العداد','مبلغ الفاتورة','الاستهلاك kWh','سعر الكيلوواط','العداد العام السابق','العداد العام الحالي'];
   const rows=[H];
-  [...S.ops].reverse().forEach(o=>S.config.groups.forEach(g=>{if(gid&&g.id!==gid)return;const gr=o.result.groups[g.id];if(gr)rows.push([o.period,o.date,o.names.groups[g.id],gr.bill,gr.total,+gr.price.toFixed(4),gr.mainPrev??'',gr.mainCur??''])}));
+  [...S.ops].reverse().forEach(o=>S.config.groups.forEach(g=>{if(gid&&g.id!==gid)return;const gr=o.result.groups[g.id];if(gr)rows.push([o.period,o.date,gName(o,g.id),gr.bill,gr.total,+gr.price.toFixed(4),gr.mainPrev??'',gr.mainCur??''])}));
   return rows;
 }
 function rowsDetails(pid){
@@ -809,8 +812,8 @@ function rowsDetails(pid){
 function rowsReadings(gid){
   const rows=[['الفترة','التاريخ','العداد العام','العداد','السابقة','الحالية','الاستهلاك kWh','المبلغ']];
   [...S.ops].reverse().forEach(o=>S.config.groups.forEach(g=>{if(gid&&g.id!==gid)return;const gr=o.result.groups[g.id];if(!gr)return;
-    rows.push([o.period,o.date,o.names.groups[g.id],'العداد العام',gr.mainPrev??'',gr.mainCur??'',gr.mainKwh??'',gr.bill]);
-    Object.entries(gr.meters).forEach(([k,x])=>rows.push([o.period,o.date,o.names.groups[g.id],o.names.meters[k],x.remainder?'الباقي':x.prev,x.remainder?'':x.cur,x.kwh,Math.round(x.amount||0)]))}));
+    rows.push([o.period,o.date,gName(o,g.id),'العداد العام',gr.mainPrev??'',gr.mainCur??'',gr.mainKwh??'',gr.bill]);
+    Object.entries(gr.meters).forEach(([k,x])=>rows.push([o.period,o.date,gName(o,g.id),mName(o,k),x.remainder?'الباقي':x.prev,x.remainder?'':x.cur,x.kwh,Math.round(x.amount||0)]))}));
   return rows;
 }
 
@@ -911,8 +914,11 @@ const ACT={
   cfgRound:d=>{S.draft.rounding=+d.v;render()},
   cfgRMode:d=>{S.draft.roundMode=d.v;render()},
   cfgSave:async()=>{const d=S.draft;if(d.persons.some(p=>!p.name.trim())){toast('لا تترك اسماً فارغاً');return}
-    const old=S.config;S.config=clone(d);
-    try{await persist({action:'saveConfig',config:S.config});S.draft=null;render();toast('تم حفظ الإعدادات')}catch(e){S.config=old}}
+    const old=S.config;const renames=[];
+    d.persons.forEach(p=>{const o=old.persons.find(x=>x.id===p.id);if(o&&o.name!==p.name){renames.push([o.name,p.name]);renames.push(['منزل '+o.name,'منزل '+p.name])}});
+    d.groups.forEach(g=>{const og=old.groups.find(x=>x.id===g.id);if(!og)return;if(og.name!==g.name)renames.push([og.name,g.name]);g.meters.forEach(m=>{const om=og.meters.find(x=>x.id===m.id);if(m.kind==='pump'&&om&&om.name!==m.name)renames.push([om.name,m.name])})});
+    S.config=clone(d);
+    try{await persist({action:'saveConfig',config:S.config,renames});S.draft=null;render();toast('تم حفظ الإعدادات')}catch(e){S.config=old}}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=ACT[t.dataset.act];if(f)f(t.dataset,t)});
 document.addEventListener('input',e=>{

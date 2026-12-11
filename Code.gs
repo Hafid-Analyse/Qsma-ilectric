@@ -55,6 +55,7 @@ function doPost(e) {
     const b = JSON.parse(e.postData.contents);
     if (b.action === 'saveConfig') {
       saveConfig_(b.config);
+      if (b.renames && b.renames.length) applyRenames_(b.renames);
     } else if (b.action === 'saveOperation') {
       saveOperation_(b.op);
       saveConfig_(b.config);
@@ -116,6 +117,20 @@ function appendRows_(name, rows) {
   if (!rows || !rows.length) return;
   const sh = sheet_(name);
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+}
+
+// تحديث الأسماء المكتوبة في أوراق التفاصيل والقراءات عند تغييرها من الإعدادات
+function applyRenames_(renames) {
+  const targets = [[SH.DETAILS, 4, 1], [SH.READ, 4, 2]]; // [الورقة، أول عمود، عدد الأعمدة]
+  targets.forEach(([name, col, n]) => {
+    const sh = sheet_(name);
+    const rows = sh.getLastRow() - 1;
+    if (rows <= 0) return;
+    const range = sh.getRange(2, col, rows, n);
+    renames.forEach(([from, to]) => {
+      if (from && to && from !== to) range.createTextFinder(from).matchEntireCell(true).replaceAllWith(to);
+    });
+  });
 }
 
 function deleteOperation_(id) {
