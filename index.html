@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B0B0F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قسمة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>document.documentElement.dataset.theme=localStorage.getItem('qisma_theme')||'dark'</script>
 <title>قسمة ⚡ فاتورة الكهرباء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,8 +22,12 @@
 :root{
   --bg:#0B0B0F;--s1:#121218;--s2:#18181F;--s3:#202029;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
   --tx:#EDEDF0;--mu:#8A8A96;--mu2:#5E5E6A;--ac:#F5B83D;--ac2:#7C6CF6;--ok:#3DD6B0;--bad:#F2709C;
+  --glass:rgba(22,22,29,.82);--wa-bg:#1f3b2d;--wa-bd:#2b5a41;--wa-tx:#7ff0b0;
   --r:20px;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
 }
+[data-theme=light]{--bg:#F5F5F7;--s1:#FFFFFF;--s2:#F0F0F3;--s3:#E8E8ED;--line:rgba(0,0,0,.07);--line2:rgba(0,0,0,.12);--tx:#15151C;--mu:#6B6B78;--mu2:#A3A3AE;--glass:rgba(255,255,255,.85);--wa-bg:#E3F7EC;--wa-bd:#B5E6CA;--wa-tx:#13804A;--ac2:#5B4BE0;--ok:#16A37F;--bad:#D6336C}
+[data-theme=light] .card,[data-theme=light] .kpi,[data-theme=light] .field,[data-theme=light] .pcard,[data-theme=light] .opcard{box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px -10px rgba(0,0,0,.12)}
+html{transition:background .3s}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:15px;line-height:1.55}
 body{min-height:100vh;overflow-x:hidden}
@@ -53,7 +64,7 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
 .label{font-size:12px;color:var(--mu);font-weight:500;letter-spacing:.2px;margin:22px 4px 10px;display:flex;justify-content:space-between;align-items:center}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .card+.card{margin-top:10px}
-.hero{position:relative;overflow:hidden;padding:22px;background:linear-gradient(160deg,#1b1a22,#121218 60%)}
+.hero{position:relative;overflow:hidden;padding:22px;background:linear-gradient(160deg,var(--s2),var(--s1) 60%)}
 .hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,184,61,.22),transparent)}
 .hero .k{color:var(--mu);font-size:12.5px}
 .hero .big{font-size:38px;font-weight:700;letter-spacing:-1px;margin:4px 0 2px}
@@ -80,7 +91,7 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:13px;background:var(--s3);border:1px solid var(--line);font-weight:600;font-size:13.5px;transition:transform .15s,background .2s}
 .btn:active{transform:scale(.96)}
 .btn svg{width:17px;height:17px}
-.btn.wa{background:#1f3b2d;border-color:#2b5a41;color:#7ff0b0}
+.btn.wa{background:var(--wa-bg);border-color:var(--wa-bd);color:var(--wa-tx)}
 .btn.danger{color:var(--bad)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btns.three{grid-template-columns:1fr 1fr 1fr}
@@ -88,7 +99,7 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
 .streak .fire{font-size:26px;animation:flick 2.4s infinite}
 @keyframes flick{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-4deg)}}
 .empty{text-align:center;padding:40px 10px}
-.empty .orb{width:120px;height:120px;margin:10px auto 22px;border-radius:40px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#2a2433,#121218);border:1px solid var(--line2);box-shadow:0 30px 60px -30px rgba(245,184,61,.5);animation:float 4s ease-in-out infinite}
+.empty .orb{width:120px;height:120px;margin:10px auto 22px;border-radius:40px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,var(--s3),var(--s1));border:1px solid var(--line2);box-shadow:0 30px 60px -30px rgba(245,184,61,.5);animation:float 4s ease-in-out infinite}
 .empty .orb svg{width:54px;height:54px;color:var(--ac)}
 @keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
 .empty h3{font-size:20px;margin-bottom:6px}
@@ -96,7 +107,7 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
 
 /* tabbar */
 .tabbar{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
-.tabbar .in{display:flex;align-items:center;gap:2px;padding:8px;border-radius:24px;background:rgba(22,22,29,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line2);box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
+.tabbar .in{display:flex;align-items:center;gap:2px;padding:8px;border-radius:24px;background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line2);box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 13px;border-radius:16px;color:var(--mu);font-size:10.5px;font-weight:500;transition:color .25s,background .25s;min-width:62px}
 .tab svg{width:21px;height:21px;transition:transform .35s var(--spring)}
 .tab.on{color:var(--tx);background:var(--s3)}
@@ -207,28 +218,43 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
 
 /* receipt (image export) */
 #stage{position:fixed;left:-9999px;top:0;width:400px}
-.rc{width:400px;background:#121218;color:#EDEDF0;font-family:'IBM Plex Sans Arabic',sans-serif;padding:26px;border-radius:0;direction:rtl}
-.rc .rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.rc .rh b{font-size:17px}
-.rc .rh span{font-size:12px;color:#8A8A96}
-.rc .rt{font-size:13px;color:#8A8A96}
-.rc .rv{font-size:36px;font-weight:700;margin:2px 0 14px;letter-spacing:-1px}
-.rc .rv small{font-size:15px;color:#8A8A96}
-.rc .rl{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px dashed rgba(255,255,255,.1)}
-.rc .rl span{color:#8A8A96}
-.rc .rf{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;color:#5E5E6A;display:flex;justify-content:space-between}
-.rc table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-.rc td{padding:8px 0;border-top:1px dashed rgba(255,255,255,.1)}
-.rc td:last-child{text-align:left;font-weight:700}
-.rc .grp{margin-top:14px;font-size:12px;color:#F5B83D;font-weight:600}
+.rc{--b:#121218;--b2:#1A1A22;--t:#EDEDF0;--m:#8A8A96;--ln:rgba(255,255,255,.09);width:420px;background:var(--b);color:var(--t);font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;overflow:hidden}
+.rc.light{--b:#FFFFFF;--b2:#F6F6F9;--t:#15151C;--m:#6B6B78;--ln:rgba(0,0,0,.08)}
+.rc-band{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:linear-gradient(120deg,#F5B83D,#F08A4B 55%,#E5577E);color:#1a1205}
+.rc-band .lg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.rc-band .lg i{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-style:normal;font-size:17px}
+.rc-band .pd{text-align:left;font-size:12px;font-weight:600;line-height:1.35}
+.rc-band .pd small{display:block;font-weight:500;opacity:.75}
+.rc-body{padding:22px 24px 8px}
+.rc-who{display:flex;align-items:center;gap:12px}
+.rc-av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:18px;color:#111}
+.rc-k{font-size:12px;color:var(--m)}
+.rc-who b{font-size:18px}
+.rc-amount{margin:14px 0 6px;padding:16px 18px;border-radius:16px;background:var(--b2);display:flex;justify-content:space-between;align-items:baseline;border-inline-start:5px solid var(--c,#F5B83D)}
+.rc-amount span{font-size:12.5px;color:var(--m)}
+.rc-amount b{font-size:32px;letter-spacing:-.8px;color:var(--c,#F5B83D)}
+.rc-amount b small{font-size:14px;color:var(--m);font-weight:500;margin-inline-start:4px}
+.rc-l{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--ln);font-size:14px}
+.rc-l .dt{width:10px;height:10px;border-radius:4px;flex:none}
+.rc-l .tt{flex:1}
+.rc-l em{font-style:normal;color:var(--m);font-size:12px;margin-inline-start:6px}
+.rc-l b{font-variant-numeric:tabular-nums}
+.rc-tot{display:flex;justify-content:space-between;align-items:center;padding:14px 2px 6px;font-weight:700;font-size:15px}
+.rc-grp{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-size:12.5px;font-weight:700}
+.rc-grp i{width:8px;height:8px;border-radius:50%;font-style:normal}
+.rc-grp span{color:var(--m);font-weight:500;margin-inline-start:auto}
+.rc-foot{display:flex;justify-content:space-between;gap:10px;padding:14px 24px;margin-top:10px;background:var(--b2);font-size:11px;color:var(--m)}
+.rc-tile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.rc-tile div{background:var(--b2);border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--m)}
+.rc-tile b{display:block;font-size:17px;color:var(--t);margin-top:2px}
+.rc-prev{border-radius:20px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.rc-prev .rc{width:100%}
 #print{display:none}
 @media print{
   body *{visibility:hidden}
   #print,#print *{visibility:visible}
   #print{display:block;position:absolute;inset:0;background:#fff}
-  #print .rc{background:#fff;color:#111;width:100%;page-break-after:always;padding:30px}
-  #print .rc .rl span,#print .rc .rt,#print .rc .rh span{color:#555}
-  #print .rc .grp{color:#a06a00}
+  #print .rc{width:100%;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -239,7 +265,7 @@ p.sub{color:var(--mu);font-size:13.5px;margin-bottom:18px}
       <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
       <div><b>قسمة</b><small>فاتورة الكهرباء بالعدل</small></div>
     </div>
-    <div id="sync" class="sync"><i></i><span>...</span></div>
+    <div class="row" style="gap:8px"><button id="installBtn" class="iconbtn" style="display:none" data-act="install" aria-label="تثبيت التطبيق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><button class="iconbtn" data-act="theme" id="themeBtn" aria-label="الوضع"></button><div id="sync" class="sync"><i></i><span>...</span></div></div>
   </header>
   <main id="view"></main>
 </div>
@@ -424,18 +450,18 @@ function vHome(){
     const px=prev?.result.persons[p.id];
     return `<div class="item" data-act="person" data-op="${last.id}" data-p="${p.id}">${avatar(p.id,p.name)}
       <div class="grow"><div class="nm">${esc(p.name)}</div><div class="mt">${N(x.kwh,0)} kWh ${prev?deltaTag(x.rounded,px?.rounded):''}</div></div>
-      <div class="amt">${N(x.rounded)} <span class="mt">${CUR}</span></div></div>`}).join('');
-  const prices=S.config.groups.map(g=>r.groups[g.id]?`<span class="chip">${esc(g.name)} · ${N(r.groups[g.id].price,2)} ${CUR}/kWh</span>`:'').join('');
+      <div class="amt">${N(x.rounded,0)} <span class="mt">${CUR}</span></div></div>`}).join('');
+  const prices=S.config.groups.map(g=>r.groups[g.id]?`<span class="chip">${esc(g.name)} · ${N(r.groups[g.id].bill,0)} ${CUR}</span>`:'').join('');
   return `<div class="stagger">
     <div class="card hero">
       <div class="k">${esc(last.period)} · ${esc(last.date)}</div>
       <div class="big"><span data-to="${r.sumRounded}" data-d="0">0</span><small>${CUR}</small></div>
       <div class="k" style="margin-bottom:14px">مجموع ما يُجمع من الجميع</div>
-      <div class="chips">${r.balanced?`<span class="chip ok">${ICON.check} مضبوط حتى السنتيم</span>`:`<span class="chip warn">غير متوازن</span>`}${prices}</div>
+      <div class="chips">${r.balanced?`<span class="chip ok">${ICON.check} مطابقة للفواتير</span>`:`<span class="chip warn">غير مطابقة</span>`}${prices}</div>
     </div>
     <div class="label"><span>نصيب كل منزل</span><button class="chip ac" data-act="shareAll" data-op="${last.id}">${ICON.share} مشاركة الكل</button></div>
     <div class="card list" style="padding:4px 14px">${rows}</div>
-    <div class="card streak" style="margin-top:10px"><div class="fire">🔥</div><div class="grow"><div class="nm"><span class="num">${streak}</span> ${streak===1?'فاتورة مضبوطة':'فواتير مضبوطة'}</div><div class="mt">كل قسمة متوازنة تُضاف إلى سجلك. حافظ على الانتظام!</div></div></div>
+    <div class="card streak" style="margin-top:10px"><div class="fire">🔥</div><div class="grow"><div class="nm"><span class="num">${streak}</span> ${streak===1?'قسمة محفوظة':'قسمات محفوظة'}</div><div class="mt">كل ثلاثي يُضاف إلى سجلك. حافظ على الانتظام!</div></div></div>
     <div style="margin-top:18px"><button class="cta" data-act="new">${ICON.bolt} حساب ثلاثي جديد</button></div>
   </div>`;
 }
@@ -554,24 +580,30 @@ function refreshLive(){
 }
 function stepErrors(){const cur=steps()[W.step];const r=compute(wInput(),S.config);return r.errors.filter(e=>e.step===cur)}
 
+const LCOL={house:'#F5B83D',pump:'#4FA3F7',extra:'#C77DFF'};
+function dispLines(x,r,pumpName){
+  const others=[];
+  Object.entries(x.pumps).forEach(([pid,v])=>others.push({type:'pump',label:'حصة '+pumpName(pid),sub:'÷ '+r.pumps[pid].users.length,value:Math.round(v)}));
+  x.extrasList.forEach(e=>others.push({type:'extra',label:e.label,value:Math.round(e.share)}));
+  const energy=Math.round((x.rounded-others.reduce((a,o)=>a+o.value,0))*100)/100;
+  return [{type:'house',label:'استهلاك المنزل',sub:fmt(x.kwh,0)+' kWh',value:energy},...others];
+}
+const opPumpName=(op,r)=>pid=>op?.names?.meters?.[pid]||r.pumps[pid]?.name||pid;
 function resultHTML(r,meta,live,op){
   const cfg=S.config;
   const nm=id=>op?opNamePerson(op,id):pName(id);
-  const pumpName=pid=>op?.names?.meters?.[pid]||r.pumps[pid]?.name||pid;
+  const pumpName=opPumpName(op,r);
   if(live&&r.errors.length)return `<div class="step-ic">🧐</div><h2 class="t">بقيت بعض البيانات</h2><p class="sub">ارجع وأكمل ما يلي:</p><div class="err-list">${r.errors.map(e=>`<div>${esc(e.msg)}</div>`).join('')}</div>`;
-  const diff=r.sumRounded-r.expected;
   const cards=cfg.persons.map(p=>{const x=r.persons[p.id];if(!x)return '';
-    const lines=[`<div class="line"><span>استهلاك المنزل (<span class="num">${fmt(x.kwh,0)}</span> kWh)</span><b>${N(x.energy)}</b></div>`,
-      ...Object.entries(x.pumps).map(([pid,v])=>`<div class="line"><span>حصة ${esc(pumpName(pid))}</span><b>${N(v)}</b></div>`),
-      ...x.extrasList.map(e=>`<div class="line"><span>${esc(e.label)}</span><b>${N(e.share)}</b></div>`),
-      `<div class="line"><span>المجموع الدقيق</span><b>${N(x.total)}</b></div>`];
-    return `<div class="pcard"><div class="ph" data-act="pcard">${avatar(p.id,nm(p.id))}<div class="grow"><div class="nm">${esc(nm(p.id))}</div><div class="mt">${N(x.kwh,0)} kWh</div></div><div class="amt">${N(x.rounded)} <span class="mt">${CUR}</span></div></div>
-      <div class="pb"><div><div class="pbi">${lines.join('')}${op?`<div class="btns three" style="margin-top:12px"><button class="btn wa" data-act="wa" data-op="${op.id}" data-p="${p.id}">${ICON.wa} واتساب</button><button class="btn" data-act="img" data-op="${op.id}" data-p="${p.id}">${ICON.img} صورة</button><button class="btn" data-act="pdf" data-op="${op.id}" data-p="${p.id}">${ICON.file} PDF</button></div>`:''}</div></div></div></div>`}).join('');
-  const gkpi=cfg.groups.map(g=>{const gr=r.groups[g.id];if(!gr)return '';return `<div class="kpi"><div class="k">${esc(op?.names?.groups?.[g.id]||g.name)}</div><div class="v">${N(gr.price,3)}</div><div class="d mt">${CUR}/kWh · ${N(gr.total,0)} kWh</div></div>`}).join('');
+    const lines=dispLines(x,r,pumpName).map(l=>`<div class="line"><span><i style="display:inline-block;width:8px;height:8px;border-radius:3px;background:${LCOL[l.type]};margin-inline-end:7px"></i>${esc(l.label)}${l.sub?` <span class="num" style="opacity:.7">(${esc(l.sub)})</span>`:''}</span><b>${N(l.value,0)}</b></div>`).join('')
+      +`<div class="line" style="border-top-style:solid"><span style="color:var(--tx);font-weight:600">المبلغ المطلوب</span><b>${N(x.rounded,0)} ${CUR}</b></div>`;
+    return `<div class="pcard"><div class="ph" data-act="pcard">${avatar(p.id,nm(p.id))}<div class="grow"><div class="nm">${esc(nm(p.id))}</div><div class="mt">${N(x.kwh,0)} kWh</div></div><div class="amt">${N(x.rounded,0)} <span class="mt">${CUR}</span></div></div>
+      <div class="pb"><div><div class="pbi">${lines}${op?`<div class="btns three" style="margin-top:12px"><button class="btn wa" data-act="wa" data-op="${op.id}" data-p="${p.id}">${ICON.wa} واتساب</button><button class="btn" data-act="img" data-op="${op.id}" data-p="${p.id}">${ICON.img} صورة</button><button class="btn" data-act="pdf" data-op="${op.id}" data-p="${p.id}">${ICON.file} PDF</button></div>`:''}</div></div></div></div>`}).join('');
+  const gkpi=cfg.groups.map(g=>{const gr=r.groups[g.id];if(!gr)return '';return `<div class="kpi"><div class="k">${esc(op?.names?.groups?.[g.id]||g.name)}</div><div class="v">${N(gr.bill,0)} <span class="mt" style="font-size:12px">${CUR}</span></div><div class="d mt">${N(gr.total,0)} kWh · ${N(gr.price,2)} ${CUR}/kWh</div></div>`}).join('');
   return `${live?`<div class="step-ic">🎯</div><h2 class="t">النتيجة</h2><p class="sub">${esc(meta.period)} · راجع ثم احفظ.</p>`:''}
     <div class="balance ${r.balanced?'':'bad'}"><div class="ic">${r.balanced?ICON.check:ICON.x}</div><div class="grow">
-      <div class="nm">${r.balanced?'الحساب مضبوط حتى السنتيم':'يوجد فرق في الحساب'}</div>
-      <div class="mt">الفاتورتان ${N(r.billsTotal)}${r.extrasTotal?` + مصاريف ${N(r.extrasTotal)}`:''} = ${N(r.expected)} ${CUR}${cfg.rounding?` · بعد التقريب ${N(r.sumRounded)} (<span class="num">${diff>=0?'+':''}${fmt(diff)}</span>)`:''}</div></div></div>
+      <div class="nm">${r.balanced?'القسمة مطابقة للفواتير':'القسمة غير مطابقة للفواتير'}</div>
+      <div class="mt">المجموع المطلوب: <b class="num" style="color:var(--tx)">${fmt(r.sumRounded,0)}</b> ${CUR}${r.extrasTotal?` · منها مصاريف إضافية ${N(r.extrasTotal,0)} ${CUR}`:''}</div></div></div>
     <div class="kpis" style="margin-top:10px">${gkpi}</div>
     <div class="label"><span>نصيب كل واحد</span><span class="mt">اضغط للتفاصيل</span></div>${cards}
     ${op?`<div class="label"><span>تصدير القسمة كاملة</span></div><div class="btns three"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} نص</button><button class="btn" data-act="imgAll" data-op="${op.id}">${ICON.img} صورة</button><button class="btn" data-act="pdfAll" data-op="${op.id}">${ICON.file} PDF</button></div>`:''}`;
@@ -593,16 +625,17 @@ async function saveWizard(){
   delete op.rows;localSave();
   closeWizard();S.tab='home';render();
   if(window.confetti)confetti({particleCount:120,spread:75,origin:{y:.7},colors:['#F5B83D','#7C6CF6','#3DD6B0','#ffffff']});
-  setTimeout(()=>openSheet(`<div style="text-align:center;padding:10px 0 4px"><div style="font-size:44px">🎉</div><h2 class="t">تم الحفظ في الأرشيف</h2><p class="sub">القسمة مضبوطة، والقراءات الحالية صارت سابقة للثلاثي القادم.</p></div>
+  setTimeout(()=>openSheet(`<div style="text-align:center;padding:10px 0 4px"><div style="font-size:44px">🎉</div><h2 class="t">تم الحفظ في الأرشيف</h2><p class="sub">القراءات الحالية صارت سابقة للثلاثي القادم.</p></div>
     <div class="btns"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} أرسل للجميع</button><button class="btn" data-act="openOp" data-op="${op.id}">${ICON.file} التفاصيل</button></div>`),500);
 }
+function dispSplit(x,r){const L=dispLines(x,r,p=>p);return {energy:L[0].value,pump:L.filter(l=>l.type==='pump').reduce((a,l)=>a+l.value,0),extras:L.filter(l=>l.type==='extra').reduce((a,l)=>a+l.value,0)}}
 function buildRows(op){
   const r=op.result,n=op.names,cfg=S.config;
-  const details=cfg.persons.map(p=>{const x=r.persons[p.id];return [op.id,op.date,op.period,n.persons[p.id],x.kwh,+x.energy.toFixed(2),+x.pump.toFixed(2),+x.extras.toFixed(2),+x.total.toFixed(2),x.rounded]});
+  const details=cfg.persons.map(p=>{const x=r.persons[p.id];const d=dispSplit(x,r);return [op.id,op.date,op.period,n.persons[p.id],x.kwh,d.energy,d.pump,d.extras,x.rounded,x.rounded]});
   const readings=[];
   cfg.groups.forEach(g=>{const gr=r.groups[g.id];
     readings.push([op.id,op.date,op.period,g.name,'العداد العام',gr.mainPrev??'',gr.mainCur??'',gr.mainKwh??'',gr.bill]);
-    g.meters.forEach(m=>{const x=gr.meters[m.id];if(!x)return;readings.push([op.id,op.date,op.period,g.name,n.meters[m.id],x.prev??'',x.cur??'',x.kwh,+(x.amount||0).toFixed(2)])})});
+    g.meters.forEach(m=>{const x=gr.meters[m.id];if(!x)return;readings.push([op.id,op.date,op.period,g.name,n.meters[m.id],x.prev??'',x.cur??'',x.kwh,Math.round(x.amount||0)])})});
   return {details,readings};
 }
 
@@ -616,7 +649,7 @@ function vReports(){
   const pTotKwh=prev?Object.values(prev.result.groups).reduce((a,g)=>a+g.total,0):null;
   const pAvg=prev&&pTotKwh?prev.result.billsTotal/pTotKwh:null;
   const max=Math.max(...Object.values(r.persons).map(x=>x.rounded),1);
-  const bars=S.config.persons.map(p=>{const x=r.persons[p.id];if(!x)return '';return `<div class="b"><div class="bt"><span>${esc(opNamePerson(op,p.id))}</span><span>${N(x.rounded)} ${CUR} <span class="mt">· ${fmt(x.rounded/r.sumRounded*100,0)}%</span></span></div><div class="track"><div class="fill" style="width:${x.rounded/max*100}%;background:${pColor(p.id)}"></div></div></div>`}).join('');
+  const bars=S.config.persons.map(p=>{const x=r.persons[p.id];if(!x)return '';return `<div class="b"><div class="bt"><span>${esc(opNamePerson(op,p.id))}</span><span>${N(x.rounded,0)} ${CUR} <span class="mt">· ${fmt(x.rounded/r.sumRounded*100,0)}%</span></span></div><div class="track"><div class="fill" style="width:${x.rounded/max*100}%;background:${pColor(p.id)}"></div></div></div>`}).join('');
   const ins=[];
   if(prev){
     const ch=S.config.persons.map(p=>({p,v:pct(r.persons[p.id]?.kwh,prev.result.persons[p.id]?.kwh)})).filter(x=>x.v!=null&&isFinite(x.v));
@@ -645,16 +678,16 @@ function vReports(){
 }
 function drawCharts(){
   if(!window.Chart)return;
-  Chart.defaults.color='#8A8A96';Chart.defaults.font.family="'IBM Plex Sans Arabic'";Chart.defaults.borderColor='rgba(255,255,255,.06)';
+  const cs=getComputedStyle(document.documentElement);const isL=document.documentElement.dataset.theme==='light';Chart.defaults.color=cs.getPropertyValue('--mu').trim();Chart.defaults.font.family="'IBM Plex Sans Arabic'";Chart.defaults.borderColor=isL?'rgba(0,0,0,.06)':'rgba(255,255,255,.06)';
   const asc=[...S.ops].reverse().slice(-8);const labels=asc.map(o=>o.period.replace('الثلاثي ','ث'));
-  const tip={rtl:true,backgroundColor:'#202029',borderColor:'rgba(255,255,255,.12)',borderWidth:1,padding:10,cornerRadius:10};
+  const tip={rtl:true,backgroundColor:isL?'#15151C':'#202029',titleColor:'#fff',bodyColor:'#fff',borderColor:'rgba(255,255,255,.12)',borderWidth:1,padding:10,cornerRadius:10};
   const leg={position:'bottom',rtl:true,labels:{boxWidth:10,boxHeight:10,usePointStyle:true,padding:14}};
   const st=$('#chStack');
   if(st)S.charts.push(new Chart(st,{type:'bar',data:{labels,datasets:S.config.persons.map(p=>({label:p.name,data:asc.map(o=>o.result.persons[p.id]?.rounded||0),backgroundColor:pColor(p.id),borderRadius:6,borderSkipped:false}))},options:{maintainAspectRatio:false,plugins:{legend:leg,tooltip:tip},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true}}}}));
   const pr=$('#chPrice');
   if(pr)S.charts.push(new Chart(pr,{type:'line',data:{labels,datasets:S.config.groups.map((g,i)=>({label:g.name,data:asc.map(o=>+(o.result.groups[g.id]?.price||0).toFixed(3)),borderColor:i?'#7C6CF6':'#F5B83D',backgroundColor:'transparent',tension:.35,pointRadius:4,pointBackgroundColor:i?'#7C6CF6':'#F5B83D'}))},options:{maintainAspectRatio:false,plugins:{legend:leg,tooltip:tip}}}));
   const pie=$('#chPie');const op=S.ops.find(o=>o.id===S.repOp)||S.ops[0];
-  if(pie)S.charts.push(new Chart(pie,{type:'doughnut',data:{labels:S.config.persons.map(p=>opNamePerson(op,p.id)),datasets:[{data:S.config.persons.map(p=>op.result.persons[p.id]?.rounded||0),backgroundColor:S.config.persons.map(p=>pColor(p.id)),borderColor:'#121218',borderWidth:3,hoverOffset:8}]},options:{maintainAspectRatio:false,cutout:'68%',plugins:{legend:{...leg,position:'left'},tooltip:tip}}}));
+  if(pie)S.charts.push(new Chart(pie,{type:'doughnut',data:{labels:S.config.persons.map(p=>opNamePerson(op,p.id)),datasets:[{data:S.config.persons.map(p=>op.result.persons[p.id]?.rounded||0),backgroundColor:S.config.persons.map(p=>pColor(p.id)),borderColor:cs.getPropertyValue('--s1').trim(),borderWidth:3,hoverOffset:8}]},options:{maintainAspectRatio:false,cutout:'68%',plugins:{legend:{...leg,position:'left'},tooltip:tip}}}));
 }
 
 /* ================= الأرشيف ================= */
@@ -672,7 +705,7 @@ function vArchive(){
     const sum=hist.reduce((a,h)=>a+h.x.rounded,0);const kwh=hist.reduce((a,h)=>a+h.x.kwh,0);
     body=`<div class="scroller">${S.config.persons.map(p=>`<button class="toggle ${p.id===pid?'on':''}" style="--c:${pColor(p.id)}" data-act="archP" data-p="${p.id}"><i></i>${esc(p.name)}</button>`).join('')}</div>
       <div class="kpis" style="margin-top:14px"><div class="kpi"><div class="k">مجموع ما دفعه</div><div class="v">${N(sum,0)}</div><div class="d mt">${CUR} · ${hist.length} فترة</div></div><div class="kpi"><div class="k">مجموع الاستهلاك</div><div class="v">${N(kwh,0)}</div><div class="d mt">kWh · متوسط ${N(hist.length?kwh/hist.length:0,0)}</div></div></div>
-      <div class="card list" style="padding:4px 14px;margin-top:10px">${hist.map((h,i)=>`<div class="item" data-act="person" data-op="${h.o.id}" data-p="${pid}"><div class="grow"><div class="nm">${esc(h.o.period)}</div><div class="mt">${N(h.x.kwh,0)} kWh · مضخات ${N(h.x.pump)} ${hist[i+1]?deltaTag(h.x.rounded,hist[i+1].x.rounded):''}</div></div><div class="amt">${N(h.x.rounded)} <span class="mt">${CUR}</span></div></div>`).join('')}</div>
+      <div class="card list" style="padding:4px 14px;margin-top:10px">${hist.map((h,i)=>`<div class="item" data-act="person" data-op="${h.o.id}" data-p="${pid}"><div class="grow"><div class="nm">${esc(h.o.period)}</div><div class="mt">${N(h.x.kwh,0)} kWh · مضخات ${N(h.x.pump,0)} ${hist[i+1]?deltaTag(h.x.rounded,hist[i+1].x.rounded):''}</div></div><div class="amt">${N(h.x.rounded,0)} <span class="mt">${CUR}</span></div></div>`).join('')}</div>
       <div class="label"><span>تصدير</span></div><button class="btn" style="width:100%" data-act="xlsPerson" data-p="${pid}">${ICON.dl} أرشيف ${esc(pName(pid))} (Excel)</button>`;
   }else{
     body=S.config.groups.map(g=>`<div class="label"><span>${esc(g.name)}</span><button class="chip" data-act="xlsGroup" data-g="${g.id}">${ICON.dl} Excel</button></div>
@@ -704,55 +737,56 @@ async function delOp(id){
 /* ================= التصدير ================= */
 function personText(op,pid){
   const r=op.result,x=r.persons[pid],nm=opNamePerson(op,pid);
-  const L=[`⚡ *فاتورة الكهرباء — ${op.period}*`,`السلام عليكم ${nm}،`,'',`🏠 استهلاك المنزل: ${fmt(x.kwh,0)} kWh ← ${fmt(x.energy)} ${CUR}`];
-  Object.entries(x.pumps).forEach(([pid2,v])=>L.push(`💧 حصتك من ${op.names.meters[pid2]}: ${fmt(v)} ${CUR} (من ${r.pumps[pid2].users.length})`));
-  x.extrasList.forEach(e=>L.push(`🧾 ${e.label}: ${fmt(e.share)} ${CUR}`));
-  L.push('',`💰 *المطلوب: ${fmt(x.rounded)} ${CUR}*`);
-  if(Math.abs(x.rounded-x.total)>=0.01)L.push(`(الدقيق ${fmt(x.total)} ${CUR})`);
+  const ic={house:'🏠',pump:'💧',extra:'🧾'};
+  const L=[`⚡ *فاتورة الكهرباء — ${op.period}*`,`السلام عليكم ${nm}،`,'إليك تفاصيل نصيبك:',''];
+  dispLines(x,r,opPumpName(op,r)).forEach(l=>L.push(`${ic[l.type]} ${l.label}${l.sub?` (${l.sub})`:''}: ${fmt(l.value,0)} ${CUR}`));
+  L.push('━━━━━━━━━━',`💰 *المبلغ المطلوب: ${fmt(x.rounded,0)} ${CUR}*`);
   return L.join('\n');
 }
 function allText(op){
   const r=op.result;
   const L=[`⚡ *قسمة فاتورة الكهرباء — ${op.period}*`,''];
-  S.config.groups.forEach(g=>{const gr=r.groups[g.id];if(gr)L.push(`📟 ${op.names.groups[g.id]}: ${fmt(gr.bill)} ${CUR} · ${fmt(gr.total,0)} kWh · ${fmt(gr.price,3)} ${CUR}/kWh`)});
-  Object.values(r.pumps).forEach(p=>L.push(`💧 ${p.name}: ${fmt(p.amount)} ${CUR} ÷ ${p.users.length} = ${fmt(p.share)}`));
-  r.extras.forEach(e=>L.push(`🧾 ${e.label}: ${fmt(e.amount)} ${CUR} ÷ ${e.sharers.length} = ${fmt(e.share)}`));
-  L.push('');
-  S.config.persons.forEach(p=>{const x=r.persons[p.id];if(x)L.push(`• ${opNamePerson(op,p.id)}: *${fmt(x.rounded)} ${CUR}*`)});
-  L.push('',`المجموع: ${fmt(r.sumRounded)} ${CUR} ✅`);
+  S.config.groups.forEach(g=>{const gr=r.groups[g.id];if(gr)L.push(`📟 ${op.names.groups[g.id]}: ${fmt(gr.bill,0)} ${CUR} · ${fmt(gr.total,0)} kWh`)});
+  Object.values(r.pumps).forEach(p=>L.push(`💧 ${p.name}: ${fmt(p.amount,0)} ${CUR} على ${p.users.length}`));
+  r.extras.forEach(e=>L.push(`🧾 ${e.label}: ${fmt(e.amount,0)} ${CUR} على ${e.sharers.length}`));
+  L.push('','*المطلوب من كل واحد:*');
+  S.config.persons.forEach(p=>{const x=r.persons[p.id];if(x)L.push(`• ${opNamePerson(op,p.id)}: *${fmt(x.rounded,0)} ${CUR}*`)});
+  L.push('━━━━━━━━━━',`المجموع: *${fmt(r.sumRounded,0)} ${CUR}*`);
   return L.join('\n');
 }
-const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
-function receiptPerson(op,pid){
-  const r=op.result,x=r.persons[pid];
-  return `<div class="rc"><div class="rh"><b>⚡ قسمة</b><span>${esc(op.period)} · ${esc(op.date)}</span></div>
-    <div class="rt">المطلوب من ${esc(opNamePerson(op,pid))}</div><div class="rv">${fmt(x.rounded)} <small>${CUR}</small></div>
-    <div class="rl"><span>استهلاك المنزل (${fmt(x.kwh,0)} kWh)</span><b>${fmt(x.energy)}</b></div>
-    ${Object.entries(x.pumps).map(([k,v])=>`<div class="rl"><span>حصة ${esc(op.names.meters[k])} (÷${r.pumps[k].users.length})</span><b>${fmt(v)}</b></div>`).join('')}
-    ${x.extrasList.map(e=>`<div class="rl"><span>${esc(e.label)}</span><b>${fmt(e.share)}</b></div>`).join('')}
-    <div class="rl"><span>المجموع الدقيق</span><b>${fmt(x.total)}</b></div>
-    <div class="rf"><span>${S.config.groups.map(g=>`${esc(op.names.groups[g.id])}: ${fmt(r.groups[g.id]?.price,3)} ${CUR}/kWh`).join(' · ')}</span><span>✓</span></div></div>`;
+const rcTheme=()=>S.rcTheme||document.documentElement.dataset.theme;
+function rcBand(op,title){return `<div class="rc-band"><div class="lg"><i>⚡</i>${title}</div><div class="pd">${esc(op.period)}<small>${esc(op.date)}</small></div></div>`}
+function receiptPerson(op,pid,theme){
+  const r=op.result,x=r.persons[pid],nm=opNamePerson(op,pid),c=pColor(pid);
+  const lines=dispLines(x,r,opPumpName(op,r)).map(l=>`<div class="rc-l"><span class="dt" style="background:${LCOL[l.type]}"></span><span class="tt">${esc(l.label)}${l.sub?`<em>${esc(l.sub)}</em>`:''}</span><b>${fmt(l.value,0)}</b></div>`).join('');
+  return `<div class="rc ${theme||rcTheme()}">${rcBand(op,'قسمة الكهرباء')}<div class="rc-body">
+    <div class="rc-who"><div class="rc-av" style="background:${c}">${esc(initial(nm))}</div><div><div class="rc-k">فاتورة الكهرباء الخاصة بـ</div><b>${esc(nm)}</b></div></div>
+    <div class="rc-amount" style="--c:${c}"><span>المبلغ المطلوب</span><b>${fmt(x.rounded,0)}<small>${CUR}</small></b></div>
+    ${lines}<div class="rc-tot"><span>المجموع</span><span>${fmt(x.rounded,0)} ${CUR}</span></div></div>
+    <div class="rc-foot"><span>${S.config.groups.map(g=>`${esc(op.names.groups[g.id])}: ${fmt(r.groups[g.id]?.price,2)} ${CUR}/kWh`).join(' · ')}</span><span>قسمة ⚡</span></div></div>`;
 }
-function receiptAll(op){
-  const r=op.result;
-  return `<div class="rc"><div class="rh"><b>⚡ قسمة فاتورة الكهرباء</b><span>${esc(op.period)}</span></div>
-    <div class="rt">مجموع الفاتورتين${r.extrasTotal?' والمصاريف':''}</div><div class="rv">${fmt(r.expected)} <small>${CUR}</small></div>
-    ${S.config.groups.map(g=>{const gr=r.groups[g.id];return `<div class="grp">${esc(op.names.groups[g.id])} · ${fmt(gr.bill)} ${CUR} · ${fmt(gr.price,3)} ${CUR}/kWh</div><table>${Object.entries(gr.meters).map(([k,x])=>`<tr><td>${esc(op.names.meters[k])}</td><td>${fmt(x.kwh,0)} kWh</td><td>${fmt(x.amount)}</td></tr>`).join('')}</table>`}).join('')}
-    <div class="grp">ما يدفعه كل واحد</div>
-    <table>${S.config.persons.map(p=>{const x=r.persons[p.id];return `<tr><td>${esc(opNamePerson(op,p.id))}</td><td style="color:#8A8A96;font-weight:400">${fmt(x.energy)} + ${fmt(x.pump+x.extras)}</td><td>${fmt(x.rounded)} ${CUR}</td></tr>`}).join('')}</table>
-    <div class="rf"><span>المجموع ${fmt(r.sumRounded)} ${CUR}</span><span>${r.balanced?'✓ مضبوط':''}</span></div></div>`;
+function receiptAll(op,theme){
+  const r=op.result;const gc=['#F5B83D','#7C6CF6'];
+  return `<div class="rc ${theme||rcTheme()}">${rcBand(op,'قسمة فاتورة الكهرباء')}<div class="rc-body">
+    <div class="rc-tile">${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div style="border-top:3px solid ${gc[i%2]}">${esc(op.names.groups[g.id])}<b>${fmt(gr.bill,0)} ${CUR}</b>${fmt(gr.total,0)} kWh</div>`}).join('')}</div>
+    <div class="rc-amount" style="--c:#F5B83D"><span>المجموع المطلوب</span><b>${fmt(r.sumRounded,0)}<small>${CUR}</small></b></div>
+    ${S.config.groups.map((g,i)=>{const gr=r.groups[g.id];return `<div class="rc-grp"><i style="background:${gc[i%2]}"></i>${esc(op.names.groups[g.id])}<span>${fmt(gr.price,2)} ${CUR}/kWh</span></div>${Object.entries(gr.meters).map(([k,x])=>{const isP=!!r.pumps[k];return `<div class="rc-l"><span class="dt" style="background:${isP?LCOL.pump:LCOL.house}"></span><span class="tt">${esc(op.names.meters[k])}<em>${fmt(x.kwh,0)} kWh</em></span><b>${fmt(x.amount,0)}</b></div>`}).join('')}`}).join('')}
+    <div class="rc-grp"><i style="background:#3DD6B0"></i>المطلوب من كل واحد</div>
+    ${S.config.persons.map(p=>{const x=r.persons[p.id];return `<div class="rc-l"><span class="dt" style="background:${pColor(p.id)};border-radius:50%"></span><span class="tt">${esc(opNamePerson(op,p.id))}</span><b>${fmt(x.rounded,0)} ${CUR}</b></div>`}).join('')}
+    <div class="rc-tot"><span>المجموع</span><span>${fmt(r.sumRounded,0)} ${CUR}</span></div></div>
+    <div class="rc-foot"><span>${r.extras.map(e=>`${esc(e.label)}: ${fmt(e.amount,0)} ${CUR}`).join(' · ')||'قسمة عادلة حسب العدادات'}</span><span>قسمة ⚡</span></div></div>`;
 }
 async function shareImage(html,name){
   if(!window.html2canvas){toast('مكتبة الصور لم تُحمّل');return}
   const st=$('#stage');st.innerHTML=html;await document.fonts.ready;
-  const canvas=await html2canvas(st.firstElementChild,{scale:2,backgroundColor:'#121218'});
+  const canvas=await html2canvas(st.firstElementChild,{scale:2,backgroundColor:null});
   st.innerHTML='';
   const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
   const file=new File([blob],name+'.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.png';a.click();toast('تم تنزيل الصورة');
 }
-function printHTML(html){$('#print').innerHTML=html;setTimeout(()=>{window.print()},150)}
+function printHTML(html){$('#print').innerHTML=html.replace(/class="rc (dark|light)"/g,'class="rc light"');setTimeout(()=>{window.print()},150)}
 const safe=s=>String(s).replace(/[^\p{L}\p{N} _.-]/gu,'').trim();
 
 function xlsDownload(sheets,name){
@@ -768,15 +802,15 @@ function rowsBills(gid){
   return rows;
 }
 function rowsDetails(pid){
-  const rows=[['الفترة','التاريخ','الاسم','الاستهلاك kWh','مبلغ الاستهلاك','حصة المضخات','المصاريف','المجموع الدقيق','المطلوب']];
-  [...S.ops].reverse().forEach(o=>S.config.persons.forEach(p=>{if(pid&&p.id!==pid)return;const x=o.result.persons[p.id];if(x)rows.push([o.period,o.date,opNamePerson(o,p.id),x.kwh,+x.energy.toFixed(2),+x.pump.toFixed(2),+x.extras.toFixed(2),+x.total.toFixed(2),x.rounded])}));
+  const rows=[['الفترة','التاريخ','الاسم','الاستهلاك kWh','مبلغ الاستهلاك','حصة المضخات','المصاريف','المبلغ المطلوب']];
+  [...S.ops].reverse().forEach(o=>S.config.persons.forEach(p=>{if(pid&&p.id!==pid)return;const x=o.result.persons[p.id];if(x){const d=dispSplit(x,o.result);rows.push([o.period,o.date,opNamePerson(o,p.id),x.kwh,d.energy,d.pump,d.extras,x.rounded])}}));
   return rows;
 }
 function rowsReadings(gid){
   const rows=[['الفترة','التاريخ','العداد العام','العداد','السابقة','الحالية','الاستهلاك kWh','المبلغ']];
   [...S.ops].reverse().forEach(o=>S.config.groups.forEach(g=>{if(gid&&g.id!==gid)return;const gr=o.result.groups[g.id];if(!gr)return;
     rows.push([o.period,o.date,o.names.groups[g.id],'العداد العام',gr.mainPrev??'',gr.mainCur??'',gr.mainKwh??'',gr.bill]);
-    Object.entries(gr.meters).forEach(([k,x])=>rows.push([o.period,o.date,o.names.groups[g.id],o.names.meters[k],x.remainder?'الباقي':x.prev,x.remainder?'':x.cur,x.kwh,+(x.amount||0).toFixed(2)]))}));
+    Object.entries(gr.meters).forEach(([k,x])=>rows.push([o.period,o.date,o.names.groups[g.id],o.names.meters[k],x.remainder?'الباقي':x.prev,x.remainder?'':x.cur,x.kwh,Math.round(x.amount||0)]))}));
   return rows;
 }
 
@@ -798,12 +832,36 @@ function vSettings(){
     <div class="label"><span>تقريب المبالغ</span></div>
     <div class="seg">${[[0,'بدون'],[5,'5 دج'],[10,'10 دج'],[50,'50 دج']].map(([v,l])=>`<button class="${+d.rounding===v?'on':''}" data-act="cfgRound" data-v="${v}">${l}</button>`).join('')}</div>
     ${+d.rounding?`<div class="seg" style="margin-top:8px">${[['nearest','لأقرب قيمة'],['up','دائماً للأعلى']].map(([v,l])=>`<button class="${d.roundMode===v?'on':''}" data-act="cfgRMode" data-v="${v}">${l}</button>`).join('')}</div>`:''}
+    <div class="label"><span>المظهر</span></div>
+    <div class="seg">${[['dark','🌙 ليلي'],['light','☀️ نهاري']].map(([v,l])=>`<button class="${document.documentElement.dataset.theme===v?'on':''}" data-act="themeSet" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="card row" style="margin-top:10px;justify-content:space-between"><div><div class="nm">تثبيت التطبيق</div><div class="mt">أيقونة قسمة على الشاشة الرئيسية</div></div><button class="btn" data-act="install">تثبيت</button></div>
     <div style="margin-top:22px"><button class="cta" data-act="cfgSave">${ICON.check} حفظ الإعدادات</button></div>
     <p class="mt" style="text-align:center;margin-top:14px">تعديل القراءات السابقة هنا للتصحيح فقط، فالتطبيق يحدّثها تلقائياً بعد كل قسمة.</p>`;
 }
 
+/* ================= المظهر والتثبيت ================= */
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('qisma_theme',t);document.querySelector('meta[name=theme-color]').content=t==='light'?'#F5F5F7':'#0B0B0F';
+  $('#themeBtn').innerHTML=t==='light'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'}
+S.rcTheme=localStorage.getItem('qisma_rc')||'';
+function rcSwitch(){const cur=S.rcTheme||document.documentElement.dataset.theme;return `<div class="row" style="justify-content:space-between;margin-top:6px"><span class="mt">مظهر الصورة والتقرير</span><div class="seg" style="width:170px;padding:3px">${[['dark','🌙 ليلي'],['light','☀️ نهاري']].map(([v,l])=>`<button style="padding:6px" class="${cur===v?'on':''}" data-act="rcTheme" data-v="${v}">${l}</button>`).join('')}</div></div>`}
+let deferredPrompt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').style.display='grid'});
+window.addEventListener('appinstalled',()=>{$('#installBtn').style.display='none';toast('تم تثبيت قسمة على جهازك 🎉')});
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').style.display='none';return}
+  openSheet(`<div style="text-align:center"><img src="icons/icon-192.png" style="width:72px;height:72px;border-radius:20px;margin:6px auto 12px;display:block"><h2 class="t">ثبّت قسمة على الهاتف</h2><p class="sub">${isIOS()?'في Safari: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}</p></div>`)}
+if(!isStandalone()&&isIOS())setTimeout(()=>{$('#installBtn').style.display='grid'},0);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 /* ================= الأحداث ================= */
 const ACT={
+  theme:()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(t);render()},
+  rcTheme:d=>{S.rcTheme=d.v;localStorage.setItem('qisma_rc',d.v);document.querySelectorAll('[data-act="rcTheme"]').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));
+    document.querySelectorAll('.rc-prev').forEach(el=>{const op=S.ops.find(o=>o.id===el.dataset.op);el.innerHTML=el.dataset.prev==='all'?receiptAll(op):receiptPerson(op,el.dataset.p)})},
+  install:()=>installApp(),
+  themeSet:d=>{setTheme(d.v);render()},
   tab:d=>{const i=TABS.indexOf(d.v);const back=i<S.tabIdx;S.tabIdx=i;S.tab=d.v;if(d.v!=='settings')S.draft=null;window.scrollTo({top:0});render(back)},
   new:()=>newWizard(),
   wzClose:()=>{if(confirm('إغلاق الحساب؟ لن تُحفظ البيانات المدخلة.'))closeWizard()},
@@ -819,10 +877,11 @@ const ACT={
   pcard:(d,t)=>t.parentElement.classList.toggle('open'),
   person:d=>{const op=S.ops.find(o=>o.id===d.op);if(!op)return;
     openSheet(`<div class="row" style="margin-bottom:6px">${avatar(d.p,opNamePerson(op,d.p))}<div><h2 class="t" style="margin:0">${esc(opNamePerson(op,d.p))}</h2><div class="mt">${esc(op.period)}</div></div></div>
-      <div style="margin:14px -18px 0;display:flex;justify-content:center">${receiptPerson(op,d.p).replace('class="rc"','class="rc" style="border-radius:20px;width:auto;margin:0 18px;flex:1"')}</div>
+      ${rcSwitch()}<div class="rc-prev" data-prev="person" data-op="${op.id}" data-p="${d.p}">${receiptPerson(op,d.p)}</div>
       <div class="btns three" style="margin-top:14px"><button class="btn wa" data-act="wa" data-op="${op.id}" data-p="${d.p}">${ICON.wa} واتساب</button><button class="btn" data-act="img" data-op="${op.id}" data-p="${d.p}">${ICON.img} صورة</button><button class="btn" data-act="pdf" data-op="${op.id}" data-p="${d.p}">${ICON.file} PDF</button></div>`)},
   shareAll:d=>{const op=S.ops.find(o=>o.id===d.op);openSheet(`<h2 class="t">مشاركة ${esc(op.period)}</h2><p class="sub">أرسل الملخص للمجموعة، أو لكل شخص تفاصيله.</p>
-    <div class="btns three"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} نص</button><button class="btn" data-act="imgAll" data-op="${op.id}">${ICON.img} صورة</button><button class="btn" data-act="pdfAll" data-op="${op.id}">${ICON.file} PDF</button></div>
+    ${rcSwitch()}<div class="rc-prev" data-prev="all" data-op="${op.id}">${receiptAll(op)}</div>
+    <div class="btns three" style="margin-top:12px"><button class="btn wa" data-act="waAll" data-op="${op.id}">${ICON.wa} نص</button><button class="btn" data-act="imgAll" data-op="${op.id}">${ICON.img} صورة</button><button class="btn" data-act="pdfAll" data-op="${op.id}">${ICON.file} PDF</button></div>
     <div class="label"><span>لكل شخص</span></div><div class="card list" style="padding:4px 14px">${S.config.persons.map(p=>`<div class="item">${avatar(p.id,opNamePerson(op,p.id))}<div class="grow nm">${esc(opNamePerson(op,p.id))}</div><button class="btn wa" style="padding:8px 10px" data-act="wa" data-op="${op.id}" data-p="${p.id}">${ICON.wa}</button><button class="btn" style="padding:8px 10px" data-act="img" data-op="${op.id}" data-p="${p.id}">${ICON.img}</button></div>`).join('')}</div>`)},
   wa:d=>{const op=S.ops.find(o=>o.id===d.op);wa(personText(op,d.p))},
   waAll:d=>{const op=S.ops.find(o=>o.id===d.op);wa(allText(op))},
@@ -897,6 +956,7 @@ const ICON={
   wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>'
 };
 
+setTheme(document.documentElement.dataset.theme);
 load();
 </script>
 </body>
